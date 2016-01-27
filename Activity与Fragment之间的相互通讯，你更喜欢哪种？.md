@@ -22,7 +22,7 @@ Fragment是可以被包裹在多个不同Activity内的，同时一个Activity�
 上文提到Activity与Fragment之间是存在依赖关系的，因此它们之间必然会涉及到通信问题，解决通信问题必然会涉及到对象之间的引用。因为Fragment的出现有一个重要的使命就是：模块化，从而提高复用性。若达到此效果，Fragment必须做到高内聚，低耦合。
 
 ## handle方案
-` public class MainActivity extends FragmentActivity{ 
+`public class MainActivity extends FragmentActivity{ 
       //申明一个Handler 
       public Handler mHandler = new Handler(){       
           @Override
@@ -34,7 +34,7 @@ Fragment是可以被包裹在多个不同Activity内的，同时一个Activity�
      ...相应的处理代码
    }`
 
-` public class MainFragment extends Fragment{ 
+`public class MainFragment extends Fragment{ 
           //保存Activity传递的handler
            private Handler mHandler;
            @Override
@@ -67,8 +67,8 @@ Fragment是可以被包裹在多个不同Activity内的，同时一个Activity�
         @override
          public void toH5Page(){ }
        ...其他处理代码省略
-   } 
-    public class MainFragment extends Fragment{
+   }` 
+  `public class MainFragment extends Fragment{
 
          public FragmentListener mListener;  
         //MainFragment开放的接口 
