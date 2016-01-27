@@ -1,4 +1,4 @@
-## Activity与Fragment之间的相互通讯，你更喜欢哪种？ 
+
 ### A. handle
 ### B. Broadcast
 ### C. EventBus
@@ -33,6 +33,7 @@ Fragment是可以被包裹在多个不同Activity内的，同时一个Activity�
      }
      ...相应的处理代码
    } `
+
 ` public class MainFragment extends Fragment{ 
           //保存Activity传递的handler
            private Handler mHandler;
