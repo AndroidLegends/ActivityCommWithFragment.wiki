@@ -1,8 +1,8 @@
-# Activity与Fragment之间的相互通讯，你更喜欢哪种？ 
-## A. handle
-## B. Broadcast
-## C. EventBus
-## D. interface
+## Activity与Fragment之间的相互通讯，你更喜欢哪种？ 
+### A. handle
+### B. Broadcast
+### C. EventBus
+### D. interface
 
 选择一种，并且说出为什么用这种，而且不用其他三种的原因。
 --------------------------------------------------------------
@@ -32,9 +32,8 @@ Fragment是可以被包裹在多个不同Activity内的，同时一个Activity�
            }
      }
      ...相应的处理代码
-   } 
-
-    public class MainFragment extends Fragment{ 
+   } `
+` public class MainFragment extends Fragment{ 
           //保存Activity传递的handler
            private Handler mHandler;
            @Override
@@ -47,3 +46,44 @@ Fragment是可以被包裹在多个不同Activity内的，同时一个Activity�
            }
            ...相应的处理代码
      }`
+该方案存在的缺点：
+1、Fragment对具体的Activity存在耦合，不利于Fragment复用
+2、不利于维护，若想删除相应的Activity，Fragment也得改动
+3、没法获取Activity的返回数据
+4、handler的使用个人感觉就很不爽（不知大家是否有同感)
+## 广播方案：
+1、用广播解决此问题有点大材小用了，个人感觉广播的意图是用在一对多，接收广播者是未知的情况
+2、广播性能肯定会差（不要和我说性能不是问题，对于手机来说性能是大问题）
+3、传播数据有限制（必须得实现序列化接口才可以）
+4、暂时就想到这些缺点，其他的缺点请大家集思广益下吧。
+## EventBus方案：
+1、EventBus是用反射机制实现的，性能上会有问题（不要和我说性能不是问题，对于手机来说性能是大问题）
+2、EventBus难于维护代码
+3、没法获取Activity的返回数据
+## 接口方案：
+`//MainActivity实现MainFragment开放的接口 
+  public class MainActivity extends FragmentActivity implements FragmentListener{ 
+        @override
+         public void toH5Page(){ }
+       ...其他处理代码省略
+   } 
+    public class MainFragment extends Fragment{
+
+         public FragmentListener mListener;  
+        //MainFragment开放的接口 
+        public static interface FragmentListener{ 
+            //跳到h5页面
+           void toH5Page();
+         }
+
+         @Override 
+        public void onAttach(Activity activity) { 
+              super.onAttach(activity); 
+              //对传递进来的Activity进行接口转换
+               if(activity instance FragmentListener){
+                   mListener = ((FragmentListener)activity); 
+              }
+         }
+         ...其他处理代码省略 
+  }`
+这种方案应该是既能达到复用，又能达到很好的可维护性，并且性能也是杠杠的。但是唯一的一个遗憾是假如项目很大了，Activity与Fragment的数量也会增加，这时候为每对Activity与Fragment交互定义交互接口就是一个很头疼的问题（包括为接口的命名，新定义的接口相应的Activity还得实现，相应的Fragment还得进行强制转换）。 想看更好的解决方案请看下面章节。
