@@ -32,7 +32,7 @@ Fragment是可以被包裹在多个不同Activity内的，同时一个Activity�
            }
      }
      ...相应的处理代码
-   } `
+   }`
 
 ` public class MainFragment extends Fragment{ 
           //保存Activity传递的handler
