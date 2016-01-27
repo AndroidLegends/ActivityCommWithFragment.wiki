@@ -1,4 +1,4 @@
-
+[Android：Activity与Fragment通信(99%)完美解决方案](http://www.jianshu.com/p/1b824e26105b)
 ### A. handle
 ### B. Broadcast
 ### C. EventBus
